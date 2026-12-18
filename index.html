@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<meta name="theme-color" content="#F9E4EA">
+<meta name="format-detection" content="telephone=no">
+<title>Agenda do Salão</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#FDF6F8; --rosa:#F9E4EA; --rosa2:#F3CFDA; --rosa3:#E8A0B4; --rosa-forte:#C96B8A;
+  --ouro:#B8893B; --ouro-claro:#E9D3A6; --branco:#fff; --texto:#4A3540; --suave:#8C7580;
+  --verde:#4E9A6B; --verde-bg:#E7F4EC; --laranja:#C27A2C; --laranja-bg:#FBEFDF; --cinza:#EEE6E9;
+  --vermelho:#C0485A;
+  --serif:"Didot","Bodoni 72","Playfair Display",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--texto);font-family:var(--sans);font-size:16px;-webkit-text-size-adjust:100%}
+body{padding-top:calc(var(--st));padding-bottom:calc(84px + var(--sb));min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;color:var(--texto)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(253,246,248,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:12px 18px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rosa)}
+.top h1{font-size:22px;letter-spacing:.3px}
+.top .sub{font-size:12px;color:var(--ouro);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.iconbtn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--branco);border:1px solid var(--rosa2)}
+.iconbtn svg{width:22px;height:22px;stroke:var(--rosa-forte)}
+
+main{padding:14px 16px 90px}
+body.no-fab .fab{display:none}
+.sec{margin:18px 2px 8px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ouro);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.sec a{color:var(--rosa-forte);text-transform:none;letter-spacing:0;font-size:14px}
+
+.card{background:var(--branco);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(201,107,138,.08);border:1px solid #F6E6EB}
+.hero{background:linear-gradient(135deg,#FBE9EF 0%,#F6D6E0 100%);border:1px solid var(--rosa2);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:2px solid var(--ouro-claro)}
+.hero .data{font-family:var(--serif);font-size:24px}
+.hero .num{font-size:44px;font-family:var(--serif);color:var(--rosa-forte);line-height:1}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.muted{color:var(--suave);font-size:14px}
+.small{font-size:13px}
+.gold{color:var(--ouro)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;padding:0 18px;font-weight:600;font-size:17px;width:100%}
+.btn-p{background:linear-gradient(135deg,#D9839F,#C96B8A);color:#fff;box-shadow:0 6px 16px rgba(201,107,138,.3)}
+.btn-o{background:linear-gradient(135deg,#D4AF6A,#B8893B);color:#fff}
+.btn-s{background:var(--branco);border:1.5px solid var(--rosa2);color:var(--rosa-forte)}
+.btn-d{background:#FBEAED;color:var(--vermelho)}
+.btn-g{background:var(--verde-bg);color:var(--verde)}
+.btn-sm{min-height:40px;font-size:15px;border-radius:12px;padding:0 12px;width:auto}
+
+.atalho{background:var(--branco);border:1px solid #F3E2E8;border-radius:16px;padding:14px 6px;text-align:center;font-size:14px;font-weight:500}
+.atalho .ic{width:42px;height:42px;border-radius:21px;margin:0 auto 6px;display:grid;place-items:center;background:var(--rosa)}
+.atalho svg{width:22px;height:22px;stroke:var(--rosa-forte)}
+
+/* atendimento */
+.ag{display:flex;gap:12px;align-items:stretch;background:var(--branco);border-radius:16px;padding:12px 14px;margin-bottom:10px;border:1px solid #F3E2E8;box-shadow:0 1px 6px rgba(201,107,138,.06)}
+.ag .hora{min-width:56px;text-align:center;border-right:2px solid var(--ouro-claro);padding-right:10px;display:flex;flex-direction:column;justify-content:center}
+.ag .hora b{font-size:18px;font-family:var(--serif)}
+.ag .hora span{font-size:12px;color:var(--suave)}
+.ag .info{flex:1;min-width:0}
+.ag .nome{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .serv{color:var(--suave);font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag.cancelado{opacity:.5}
+.ag.cancelado .nome{text-decoration:line-through}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:20px;font-weight:600;margin-top:6px;margin-right:4px}
+.t-pago{background:var(--verde-bg);color:var(--verde)}
+.t-pend{background:var(--laranja-bg);color:var(--laranja)}
+.t-conc{background:#EDE6F7;color:#7A5BA8}
+.t-canc{background:var(--cinza);color:var(--suave)}
+.t-falta{background:#FBEAED;color:var(--vermelho)}
+.t-cal{background:#FFF7E6;color:var(--ouro)}
+.livre{display:flex;align-items:center;justify-content:space-between;border:1.5px dashed var(--rosa2);border-radius:14px;padding:10px 14px;margin-bottom:8px;color:var(--suave);background:rgba(255,255,255,.5);width:100%;min-height:48px}
+.livre b{color:var(--texto);font-weight:600}
+.livre .mais{color:var(--rosa-forte);font-weight:600}
+
+/* segmentado */
+.seg{display:flex;background:var(--rosa);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:11px;font-weight:600;color:var(--rosa-forte);font-size:15px}
+.seg button.on{background:var(--branco);box-shadow:0 1px 4px rgba(0,0,0,.08);color:var(--texto)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.nav .tit{font-family:var(--serif);font-size:19px;text-align:center;flex:1}
+.nav button{width:44px;height:44px;border-radius:22px;background:var(--branco);border:1px solid var(--rosa2);font-size:20px;color:var(--rosa-forte)}
+
+/* mês */
+.mes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mes .dow{text-align:center;font-size:12px;color:var(--ouro);font-weight:600;padding:4px 0}
+.mes .d{aspect-ratio:1/1.1;background:var(--branco);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;font-size:15px;border:1px solid #F5E6EB;position:relative}
+.mes .d.fora{opacity:.35}
+.mes .d.hoje{border:2px solid var(--ouro)}
+.mes .d.sel{background:var(--rosa-forte);color:#fff}
+.mes .d .pts{margin-top:4px;font-size:11px;font-weight:700;color:var(--rosa-forte);background:var(--rosa);border-radius:10px;padding:1px 6px}
+.mes .d.sel .pts{background:#fff}
+/* semana */
+.semdia{background:var(--branco);border-radius:16px;padding:12px 14px;margin-bottom:10px;border:1px solid #F3E2E8}
+.semdia.hoje{border:2px solid var(--ouro-claro)}
+.semdia .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.semdia .cab b{font-family:var(--serif);font-size:17px}
+.mini{display:flex;gap:10px;padding:7px 0;border-top:1px solid #F7EEF1;font-size:15px;width:100%;text-align:left}
+.mini span:first-child{font-weight:700;min-width:46px;color:var(--rosa-forte)}
+
+/* listas */
+.item{display:flex;align-items:center;gap:12px;background:var(--branco);border-radius:16px;padding:12px 14px;margin-bottom:8px;border:1px solid #F3E2E8;width:100%;text-align:left;min-height:60px}
+.av{width:42px;height:42px;border-radius:21px;background:linear-gradient(135deg,var(--rosa),var(--rosa2));display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:var(--rosa-forte);flex:none;font-size:17px}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t span{font-size:14px;color:var(--suave)}
+.chev{color:var(--rosa3);font-size:22px}
+.busca{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--rosa2);padding:0 14px;background:var(--branco);margin-bottom:12px;outline:none}
+.vazio{text-align:center;color:var(--suave);padding:28px 10px;font-size:15px}
+.vazio .ic{font-size:34px;margin-bottom:6px}
+
+/* financeiro */
+.kpi{background:var(--branco);border-radius:16px;padding:14px;border:1px solid #F3E2E8}
+.kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--suave)}
+.kpi .v{font-family:var(--serif);font-size:22px;margin-top:4px}
+.kpi.verde .v{color:var(--verde)} .kpi.lar .v{color:var(--laranja)} .kpi.ouro .v{color:var(--ouro)}
+.barra{height:8px;background:var(--rosa);border-radius:5px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--rosa3),var(--ouro))}
+
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--rosa);display:flex;padding:6px 4px calc(6px + var(--sb))}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--suave);padding:4px 0;min-height:52px}
+.tabs svg{width:25px;height:25px;stroke:var(--suave)}
+.tabs button.on{color:var(--rosa-forte);font-weight:600}
+.tabs button.on svg{stroke:var(--rosa-forte)}
+.fab{position:fixed;right:18px;bottom:calc(84px + var(--sb));z-index:31;width:62px;height:62px;border-radius:31px;
+  background:linear-gradient(135deg,#D4AF6A,#B8893B);color:#fff;font-size:34px;line-height:1;box-shadow:0 8px 20px rgba(184,137,59,.4);display:grid;place-items:center}
+
+/* folha (modal) */
+#sheetbg{position:fixed;inset:0;background:rgba(74,53,64,.35);z-index:50;display:none;align-items:flex-end}
+#sheetbg.on{display:flex}
+#sheet{background:var(--bg);width:100%;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;
+  padding:8px 18px calc(24px + var(--sb));animation:sobe .22s ease-out}
+@keyframes sobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.puxa{width:42px;height:5px;border-radius:3px;background:var(--rosa2);margin:4px auto 10px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sh-top h2{font-size:22px}
+.fechar{width:40px;height:40px;border-radius:20px;background:var(--rosa);color:var(--rosa-forte);font-size:22px}
+label.l{display:block;font-size:13px;color:var(--suave);margin:14px 2px 6px;font-weight:600;letter-spacing:.3px}
+.in{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--rosa2);padding:0 14px;background:var(--branco);outline:none;-webkit-appearance:none;appearance:none}
+.in:focus{border-color:var(--rosa3)}
+textarea.in{height:84px;padding:12px 14px;resize:none}
+input[type=date].in,input[type=time].in{display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:22px;background:var(--branco);border:1.5px solid var(--rosa2);font-size:15px;min-height:44px}
+.chip.on{background:var(--rosa-forte);border-color:var(--rosa-forte);color:#fff}
+.chip small{opacity:.75;margin-left:4px}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.horas .chip{text-align:center;padding:10px 0}
+.sugest{background:var(--branco);border:1.5px solid var(--rosa2);border-radius:14px;margin-top:6px;overflow:hidden}
+.sugest button{display:block;width:100%;text-align:left;padding:13px 14px;border-bottom:1px solid #F7EEF1;font-size:16px}
+.sugest button:last-child{border-bottom:0}
+.sel-cli{display:flex;align-items:center;justify-content:space-between;background:var(--rosa);border-radius:14px;padding:10px 14px;min-height:50px}
+.aviso{background:var(--laranja-bg);color:var(--laranja);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.ok{background:var(--verde-bg);color:var(--verde);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.resumo{display:flex;justify-content:space-between;background:var(--branco);border:1px solid var(--ouro-claro);border-radius:14px;padding:12px 14px;margin-top:14px}
+.resumo b{font-family:var(--serif);font-size:19px}
+.acoes{display:grid;gap:10px;margin-top:18px}
+.det-linha{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #F3E6EA;font-size:15px}
+.det-linha span:first-child{color:var(--suave)}
+.switch{position:relative;width:52px;height:32px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#E5D7DC;border-radius:16px;transition:.2s}
+.switch i:before{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+i{background:var(--rosa-forte)}
+.switch input:checked+i:before{transform:translateX(20px)}
+.cfg{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--branco);padding:12px 14px;border-radius:14px;margin-bottom:8px;border:1px solid #F3E2E8}
+
+#toast{position:fixed;left:16px;right:16px;top:calc(12px + var(--st));z-index:80;background:var(--texto);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(-140%);transition:transform .25s}
+#toast.on{transform:none}
+#toast.lembrete{background:linear-gradient(135deg,#C96B8A,#B8893B)}
+.banner{background:#FFF7E6;border:1px solid var(--ouro-claro);color:#7A5A22;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.banner b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="sub" id="topSub">Agenda</div>
+    <h1 id="topTit">Início</h1>
+  </div>
+  <button class="iconbtn" aria-label="Configurações" onclick="App.abrirConfig()">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  </button>
+</header>
+
+<main id="view"></main>
+
+<button class="fab" aria-label="Novo agendamento" onclick="App.novoAg()">+</button>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="inicio" onclick="App.ir('inicio')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-tab="agenda" onclick="App.ir('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Agenda</button>
+  <button data-tab="clientes" onclick="App.ir('clientes')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M16 4.2a4 4 0 0 1 0 7.6M22 21c0-3-1.8-5.6-4.5-6.6"/></svg>Clientes</button>
+  <button data-tab="servicos" onclick="App.ir('servicos')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 18 3M15.8 15.8 6 3"/></svg>Serviços</button>
+  <button data-tab="financeiro" onclick="App.ir('financeiro')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9v.01M18 15v.01"/></svg>Financeiro</button>
+</nav>
+
+<div id="sheetbg" onclick="if(event.target===this)App.fechar()"><div id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   BANCO DE DADOS LOCAL (IndexedDB) — tudo fica no aparelho
+   ========================================================= */
+const DB = {
+  db: null,
+  stores: ['clientes', 'servicos', 'agendamentos', 'config'],
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('agenda-salao', 1);
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        for (const s of this.stores) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
+      };
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      const t = this.db.transaction(store, mode);
+      const out = fn(t.objectStore(store));
+      t.oncomplete = () => res(out && out.result !== undefined ? out.result : out);
+      t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error);
+    });
+  },
+  all(store) { return this.tx(store, 'readonly', s => s.getAll()); },
+  put(store, obj) { return this.tx(store, 'readwrite', s => { s.put(obj); }); },
+  del(store, id) { return this.tx(store, 'readwrite', s => { s.delete(id); }); },
+  clear(store) { return this.tx(store, 'readwrite', s => { s.clear(); }); }
+};
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+const CFG_PADRAO = {
+  id: 'cfg', nomeSalao: 'Meu Salão', nomeProf: '', inicio: '08:00', fim: '19:00', passo: 30,
+  diasFolga: [0], lembreteAntes: true, minutosAntes: 60, lembreteNaHora: true,
+  calAutomatico: true, ultimoBackup: null, avisosApp: true
+};
+const S = { clientes: [], servicos: [], ags: [], cfg: { ...CFG_PADRAO } };
+const UI = { tab: 'inicio', agModo: 'dia', agData: null, busca: '', finModo: 'mes', finData: null };
+
+/* =========================================================
+   UTILITÁRIOS
+   ========================================================= */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const brl = v => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const p2 = n => String(n).padStart(2, '0');
+const ds = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const hoje = () => ds(new Date());
+const addDias = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ds(d); };
+const toMin = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+const fromMin = m => `${p2(Math.floor(m / 60))}:${p2(m % 60)}`;
+const inicioAg = a => { const d = pd(a.data); const [h, m] = a.hora.split(':').map(Number); d.setHours(h, m, 0, 0); return d; };
+const fimAg = a => new Date(inicioAg(a).getTime() + a.duracao * 60000);
+const DOW = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const DOWL = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const fmtLonga = s => { const d = pd(s); const t = `${DOWL[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}`; return t[0].toUpperCase() + t.slice(1); };
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+const fmtCurta = s => { const d = pd(s); return `${DOW[d.getDay()]} ${p2(d.getDate())}/${p2(d.getMonth() + 1)}`; };
+const fmtDur = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? p2(m % 60) : ''}` : `${m} min`;
+const iniciais = n => (n || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const soDig = s => String(s || '').replace(/\D/g, '');
+const fmtTel = s => {
+  const d = soDig(s);
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return s || '';
+};
+const cliente = id => S.clientes.find(c => c.id === id);
+const servico = id => S.servicos.find(s => s.id === id);
+const nomeCli = a => (cliente(a.clienteId) || {}).nome || a.clienteNome || 'Cliente';
+const nomesServ = a => (a.servicoIds || []).map(id => (servico(id) || {}).nome).filter(Boolean).join(' + ') || a.servicoNomes || 'Atendimento';
+const ativo = a => a.status !== 'cancelado';
+const agsDoDia = s => S.ags.filter(a => a.data === s).sort((a, b) => a.hora.localeCompare(b.hora));
+const ordenar = arr => arr.sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+const ehStandalone = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+
+function toast(msg, tipo = '', ms = 3200) {
+  const t = document.getElementById('toast');
+  t.className = 'on ' + tipo; t.innerHTML = msg;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.className = tipo; }, ms);
+}
+
+/* =========================================================
+   PERSISTÊNCIA
+   ========================================================= */
+async function salvar(store, obj) {
+  await DB.put(store, obj);
+  const arr = store === 'clientes' ? S.clientes : store === 'servicos' ? S.servicos : store === 'agendamentos' ? S.ags : null;
+  if (arr) { const i = arr.findIndex(x => x.id === obj.id); if (i >= 0) arr[i] = obj; else arr.push(obj); }
+  else if (store === 'config') S.cfg = obj;
+}
+async function remover(store, id) {
+  await DB.del(store, id);
+  const key = store === 'clientes' ? 'clientes' : store === 'servicos' ? 'servicos' : 'ags';
+  S[key] = S[key].filter(x => x.id !== id);
+}
+async function carregar() {
+  await DB.open();
+  S.clientes = await DB.all('clientes');
+  S.servicos = await DB.all('servicos');
+  S.ags = await DB.all('agendamentos');
+  const cfgs = await DB.all('config');
+  S.cfg = { ...CFG_PADRAO, ...(cfgs.find(c => c.id === 'cfg') || {}) };
+  if (!S.servicos.length && !cfgs.length) {
+    const base = [
+      ['Corte feminino', 80, 60, 'Lavagem, corte e finalização.'],
+      ['Escova', 60, 45, 'Escova modelada.'],
+      ['Hidratação', 90, 60, 'Tratamento de hidratação profunda.'],
+      ['Coloração', 150, 120, 'Coloração completa (raiz e comprimento).'],
+      ['Luzes e mechas', 300, 180, 'Luzes, mechas ou balayage.'],
+      ['Progressiva', 250, 180, 'Alisamento progressivo.'],
+      ['Penteado', 120, 60, 'Penteado para eventos.']
+    ];
+    for (const [nome, preco, duracao, descricao] of base) await salvar('servicos', { id: uid(), nome, preco, duracao, descricao, ativo: true });
+    await salvar('config', S.cfg);
+  }
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+}
+
+/* =========================================================
+   AGENDA: horários livres e conflitos
+   ========================================================= */
+function conflitos(data, hora, duracao, ignorarId) {
+  const ini = toMin(hora), fim = ini + duracao;
+  return S.ags.filter(a => a.data === data && ativo(a) && a.id !== ignorarId && (() => {
+    const ai = toMin(a.hora), af = ai + a.duracao; return ini < af && ai < fim;
+  })());
+}
+function horariosLivres(data, duracao, ignorarId) {
+  const out = [], ini = toMin(S.cfg.inicio), fim = toMin(S.cfg.fim), passo = Number(S.cfg.passo) || 30;
+  const agora = new Date(), ehHoje = data === hoje(), minAgora = agora.getHours() * 60 + agora.getMinutes();
+  for (let t = ini; t + duracao <= fim; t += passo) {
+    if (ehHoje && t < minAgora) continue;
+    if (!conflitos(data, fromMin(t), duracao, ignorarId).length) out.push(fromMin(t));
+  }
+  return out;
+}
+
+/* =========================================================
+   CALENDÁRIO DO iPHONE (.ics com alarmes)
+   Os alarmes ficam no app Calendário do iOS: tocam com o app
+   fechado, com o iPhone bloqueado e sem internet.
+   ========================================================= */
+function icsEsc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsData(d) { return `${d.getUTCFullYear()}${p2(d.getUTCMonth() + 1)}${p2(d.getUTCDate())}T${p2(d.getUTCHours())}${p2(d.getUTCMinutes())}00Z`; }
+function dobra(l) { // quebra de linha RFC 5545 (75 octetos)
+  const enc = new TextEncoder(); if (enc.encode(l).length <= 73) return l;
+  let out = '', cur = '';
+  for (const ch of l) { if (enc.encode(cur + ch).length > 72) { out += cur + '\r\n '; cur = ''; } cur += ch; }
+  return out + cur;
+}
+function gerarICS(lista) {
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agenda do Salao//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  const agora = icsData(new Date());
+  for (const a of lista) {
+    const c = cliente(a.clienteId) || {}, serv = nomesServ(a), nome = nomeCli(a);
+    const desc = [`Cliente: ${nome}`, c.telefone ? `Tel: ${fmtTel(c.telefone)}` : '', `Serviço: ${serv}`, `Valor: ${brl(a.valor)}`, a.obs ? `Obs: ${a.obs}` : '']
+      .filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT', `UID:${a.id}@agenda-salao`, `SEQUENCE:${a.seq || 0}`, `DTSTAMP:${agora}`,
+      `DTSTART:${icsData(inicioAg(a))}`, `DTEND:${icsData(fimAg(a))}`,
+      dobra(`SUMMARY:${icsEsc(`💇‍♀️ ${nome} – ${serv}`)}`), dobra(`DESCRIPTION:${icsEsc(desc)}`),
+      dobra(`LOCATION:${icsEsc(S.cfg.nomeSalao)}`), 'STATUS:CONFIRMED');
+    if (S.cfg.lembreteAntes) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', dobra(`DESCRIPTION:${icsEsc(`Em ${S.cfg.minutosAntes} min: ${nome} – ${serv}`)}`), `TRIGGER:-PT${Number(S.cfg.minutosAntes) || 60}M`, 'END:VALARM');
+    if (S.cfg.lembreteNaHora) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', dobra(`DESCRIPTION:${icsEsc(`Agora: ${nome} – ${serv}`)}`), 'TRIGGER:PT0M', 'END:VALARM');
+    L.push('END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  return L.join('\r\n') + '\r\n';
+}
+async function enviarCalendario(lista, nomeArq) {
+  lista = lista.filter(ativo);
+  if (!lista.length) return toast('Nenhum atendimento para enviar.');
+  const blob = new Blob([gerarICS(lista)], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = (nomeArq || 'agendamento') + '.ics'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  for (const ag of lista) { ag.calendario = true; await DB.put('agendamentos', ag); }
+  toast('Toque em <b>Adicionar ao Calendário</b> na tela do iPhone para ativar os lembretes.', '', 5000);
+  render();
+}
+
+/* =========================================================
+   LEMBRETES DENTRO DO APP (complemento, quando ele está aberto)
+   ========================================================= */
+const disparados = new Set(JSON.parse(localStorage.getItem('disparados') || '[]'));
+function verificarLembretes() {
+  if (!S.cfg.avisosApp) return;
+  const agora = Date.now();
+  for (const a of S.ags) {
+    if (a.status !== 'agendado') continue;
+    const ini = inicioAg(a).getTime();
+    const checks = [];
+    if (S.cfg.lembreteAntes) checks.push(['antes', ini - S.cfg.minutosAntes * 60000, `Em ${S.cfg.minutosAntes} min`]);
+    if (S.cfg.lembreteNaHora) checks.push(['hora', ini, 'Agora']);
+    for (const [k, t, rot] of checks) {
+      const chave = a.id + k + a.data + a.hora;
+      if (agora >= t && agora - t < 10 * 60000 && !disparados.has(chave)) {
+        disparados.add(chave);
+        localStorage.setItem('disparados', JSON.stringify([...disparados].slice(-300)));
+        const msg = `${rot}: ${nomeCli(a)} – ${nomesServ(a)} (${a.hora})`;
+        toast('🔔 ' + esc(msg), 'lembrete', 8000);
+        if ('Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) {
+          navigator.serviceWorker.ready.then(r => r.showNotification('Agenda do Salão', { body: msg, icon: 'icon-192.png', tag: chave })).catch(() => {});
+        }
+      }
+    }
+  }
+}
+
+/* =========================================================
+   RENDERIZAÇÃO
+   ========================================================= */
+const V = () => document.getElementById('view');
+function setTopo(sub, tit) { document.getElementById('topSub').textContent = sub; document.getElementById('topTit').textContent = tit; }
+function render() {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === UI.tab));
+  document.body.classList.toggle('no-fab', UI.tab === 'inicio');
+  ({ inicio: rInicio, agenda: rAgenda, clientes: rClientes, servicos: rServicos, financeiro: rFinanceiro })[UI.tab]();
+}
+
+function cardAg(a, mostrarData) {
+  const passado = inicioAg(a) < new Date();
+  const tags = [];
+  if (a.status === 'concluido') tags.push('<span class="tag t-conc">Concluído</span>');
+  if (a.status === 'cancelado') tags.push('<span class="tag t-canc">Cancelado</span>');
+  if (a.status === 'faltou') tags.push('<span class="tag t-falta">Faltou</span>');
+  if (a.status !== 'cancelado' && a.status !== 'faltou') tags.push(a.pago ? '<span class="tag t-pago">Pago</span>' : '<span class="tag t-pend">A receber</span>');
+  if (a.status === 'agendado' && !passado && !a.calendario) tags.push('<span class="tag t-cal">Sem lembrete</span>');
+  return `<button class="ag ${a.status}" style="width:100%;text-align:left" onclick="App.verAg('${a.id}')">
+    <div class="hora"><b>${a.hora}</b><span>${mostrarData ? fmtCurta(a.data) : fmtDur(a.duracao)}</span></div>
+    <div class="info"><div class="row between"><div class="nome">${esc(nomeCli(a))}</div><b class="gold small">${brl(a.valor)}</b></div>
+    <div class="serv">${esc(nomesServ(a))}</div><div>${tags.join('')}</div></div></button>`;
+}
+
+function rInicio() {
+  const h = hoje(), lista = agsDoDia(h), ativos = lista.filter(ativo);
+  const agora = new Date();
+  const prox = ordenar(S.ags.filter(a => a.status === 'agendado' && inicioAg(a) >= new Date(agora.getTime() - 5 * 60000)))[0];
+  const recebidoHoje = lista.filter(a => a.pago && ativo(a)).reduce((s, a) => s + Number(a.valor || 0), 0);
+  setTopo(S.cfg.nomeSalao, S.cfg.nomeProf ? `Olá, ${S.cfg.nomeProf}` : 'Início');
+  const mesAtual = agora.getMonth() + 1;
+  const aniv = S.clientes.filter(c => c.aniversario && Number(c.aniversario.split('/')[1]) === mesAtual);
+  const anivHoje = S.clientes.filter(c => c.aniversario === `${p2(agora.getDate())}/${p2(mesAtual)}`);
+  const semLembrete = S.ags.filter(a => a.status === 'agendado' && !a.calendario && inicioAg(a) > agora);
+  let banners = '';
+  if (!ehStandalone() && /iPhone|iPad|iPod/.test(navigator.userAgent)) banners += `<div class="banner"><b>Instale no iPhone</b>Toque em <b style="display:inline">Compartilhar</b> ⬆️ e depois em <b style="display:inline">Adicionar à Tela de Início</b>. Assim o app abre sem internet e os dados ficam protegidos.</div>`;
+  const diasBk = S.cfg.ultimoBackup ? Math.floor((Date.now() - S.cfg.ultimoBackup) / 864e5) : null;
+  if (S.ags.length >= 5 && (diasBk === null || diasBk >= 7)) banners += `<div class="banner" onclick="App.abrirConfig()"><b>Faça um backup</b>${diasBk === null ? 'Você ainda não fez nenhum backup.' : `Último backup há ${diasBk} dias.`} Toque aqui para salvar uma cópia.</div>`;
+  if (semLembrete.length) banners += `<div class="banner"><b>${semLembrete.length} atendimento(s) sem lembrete no Calendário</b><button class="btn btn-o btn-sm" style="margin-top:8px" onclick="App.calPendentes()">Ativar lembretes</button></div>`;
+
+  V().innerHTML = `${banners}
+  <div class="card hero">
+    <div class="data">${fmtLonga(h)}</div>
+    <div class="row" style="margin-top:12px;align-items:flex-end">
+      <div class="num">${ativos.length}</div><div class="muted" style="padding-bottom:6px">atendimento${ativos.length === 1 ? '' : 's'} hoje</div>
+    </div>
+    <div class="muted small" style="margin-top:6px">Recebido hoje: <b style="color:var(--verde)">${brl(recebidoHoje)}</b></div>
+  </div>
+
+  <div class="sec">Próximo horário</div>
+  ${prox ? `<div class="card" onclick="App.verAg('${prox.id}')" style="cursor:pointer">
+     <div class="row between"><div><div style="font-family:var(--serif);font-size:30px;color:var(--rosa-forte)">${prox.hora}</div>
+     <div class="muted small">${prox.data === h ? 'Hoje' : prox.data === addDias(h, 1) ? 'Amanhã' : fmtLonga(prox.data)}</div></div>
+     <div style="text-align:right;min-width:0"><b style="font-size:17px">${esc(nomeCli(prox))}</b><div class="muted small">${esc(nomesServ(prox))}</div></div></div>
+     ${(cliente(prox.clienteId) || {}).telefone ? `<button class="btn btn-g btn-sm" style="margin-top:12px;width:100%" onclick="event.stopPropagation();App.whats('${prox.id}')">Confirmar pelo WhatsApp</button>` : ''}
+   </div>` : `<div class="card vazio" style="padding:18px">Nenhum horário futuro agendado.</div>`}
+
+  <div class="btn btn-p" style="margin-top:16px" onclick="App.novoAg()">＋ Novo agendamento</div>
+
+  <div class="grid3" style="margin-top:14px">
+    <button class="atalho" onclick="App.ir('clientes')"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></div>Clientes</button>
+    <button class="atalho" onclick="App.ir('servicos')"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 15.8 18 3M15.8 15.8 6 3"/></svg></div>Serviços</button>
+    <button class="atalho" onclick="App.ir('financeiro')"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.8"/></svg></div>Financeiro</button>
+  </div>
+
+  <div class="sec">Clientes de hoje <a onclick="App.irAgenda('${h}','dia')">Ver dia</a></div>
+  ${lista.length ? lista.map(a => cardAg(a)).join('') : `<div class="vazio"><div class="ic">🌸</div>Nenhum atendimento hoje.</div>`}
+
+  ${anivHoje.length ? `<div class="sec">🎂 Aniversário hoje</div>${anivHoje.map(c => `<button class="item" onclick="App.verCli('${c.id}')"><div class="av">${iniciais(c.nome)}</div><div class="t"><b>${esc(c.nome)}</b><span>Envie parabéns 💐</span></div><span class="chev">›</span></button>`).join('')}` : ''}
+  ${aniv.length && !anivHoje.length ? `<div class="sec">Aniversariantes do mês</div><div class="card small">${aniv.sort((a, b) => a.aniversario.localeCompare(b.aniversario)).map(c => `${esc(c.nome)} <span class="muted">(${c.aniversario})</span>`).join(' · ')}</div>` : ''}
+  `;
+}
+
+function rAgenda() {
+  UI.agData = UI.agData || hoje();
+  const d = UI.agData, dt = pd(d);
+  setTopo('Agenda', UI.agModo === 'dia' ? 'Dia' : UI.agModo === 'semana' ? 'Semana' : 'Mês');
+  let tit = '', corpo = '';
+  if (UI.agModo === 'dia') {
+    tit = d === hoje() ? 'Hoje, ' + fmtCurta(d).slice(4) : fmtLonga(d);
+    corpo = diaTimeline(d);
+  } else if (UI.agModo === 'semana') {
+    const seg = addDias(d, -((dt.getDay() + 6) % 7));
+    const dom = addDias(seg, 6);
+    tit = `${pd(seg).getDate()} – ${pd(dom).getDate()} de ${MES[pd(dom).getMonth()]}`;
+    for (let i = 0; i < 7; i++) {
+      const di = addDias(seg, i), l = agsDoDia(di).filter(ativo);
+      const total = l.reduce((s, a) => s + Number(a.valor || 0), 0);
+      const livres = di < hoje() ? 0 : horariosLivres(di, Number(S.cfg.passo) || 30).length;
+      corpo += `<div class="semdia ${di === hoje() ? 'hoje' : ''}">
+        <div class="cab" onclick="App.irAgenda('${di}','dia')"><b>${cap(DOWL[pd(di).getDay()].split('-')[0])} ${pd(di).getDate()}</b>
+        <span class="muted small">${l.length ? `${l.length} atend. · ${brl(total)}` : (S.cfg.diasFolga || []).includes(pd(di).getDay()) ? 'Folga' : 'Livre'} ›</span></div>
+        ${l.map(a => `<button class="mini" onclick="App.verAg('${a.id}')"><span>${a.hora}</span><span>${esc(nomeCli(a))} · <span class="muted">${esc(nomesServ(a))}</span></span></button>`).join('')}
+        ${livres ? `<button class="mini" style="color:var(--rosa-forte)" onclick="App.novoAg('${di}')"><span>＋</span><span>${livres} horário(s) livre(s)</span></button>` : ''}
+      </div>`;
+    }
+  } else {
+    tit = `${cap(MES[dt.getMonth()])} ${dt.getFullYear()}`;
+    const pri = new Date(dt.getFullYear(), dt.getMonth(), 1);
+    const start = addDias(ds(pri), -pri.getDay());
+    corpo = `<div class="mes">${DOW.map(x => `<div class="dow">${x}</div>`).join('')}`;
+    for (let i = 0; i < 42; i++) {
+      const di = addDias(start, i), dd = pd(di), n = agsDoDia(di).filter(ativo).length;
+      if (i === 35 && dd.getMonth() !== dt.getMonth()) break;
+      corpo += `<button class="d ${dd.getMonth() !== dt.getMonth() ? 'fora' : ''} ${di === hoje() ? 'hoje' : ''} ${di === d ? 'sel' : ''}" onclick="App.selMes('${di}')">${dd.getDate()}${n ? `<span class="pts">${n}</span>` : ''}</button>`;
+    }
+    corpo += `</div><div class="sec">${fmtLonga(d)} <a onclick="App.irAgenda('${d}','dia')">Abrir dia</a></div>`;
+    const l = agsDoDia(d);
+    corpo += l.length ? l.map(a => cardAg(a)).join('') : `<div class="vazio">Sem atendimentos neste dia.<br><br><button class="btn btn-s btn-sm" onclick="App.novoAg('${d}')">＋ Agendar</button></div>`;
+  }
+  V().innerHTML = `
+    <div class="seg">${['dia', 'semana', 'mes'].map(m => `<button class="${UI.agModo === m ? 'on' : ''}" onclick="App.modo('${m}')">${m === 'mes' ? 'Mês' : m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div>
+    <div class="nav"><button onclick="App.navAg(-1)">‹</button><div class="tit" onclick="App.irAgenda('${hoje()}')">${tit}</div><button onclick="App.navAg(1)">›</button></div>
+    ${UI.agData !== hoje() ? `<button class="btn btn-s btn-sm" style="margin:-4px auto 12px;display:flex" onclick="App.irAgenda('${hoje()}')">Voltar para hoje</button>` : ''}
+    ${corpo}`;
+}
+
+function diaTimeline(d) {
+  const lista = agsDoDia(d), passo = Number(S.cfg.passo) || 30;
+  const ini = toMin(S.cfg.inicio), fim = toMin(S.cfg.fim);
+  const folga = (S.cfg.diasFolga || []).includes(pd(d).getDay());
+  let html = folga ? `<div class="banner"><b>Dia de folga</b>Você ainda pode agendar normalmente se quiser.</div>` : '';
+  const ativos = lista.filter(ativo);
+  const fora = lista.filter(a => !ativo(a));
+  let t = ini, i = 0;
+  const antes = ativos.filter(a => toMin(a.hora) < ini);
+  antes.forEach(a => html += cardAg(a));
+  const dentro = ativos.filter(a => toMin(a.hora) >= ini);
+  const agoraMin = d === hoje() ? new Date().getHours() * 60 + new Date().getMinutes() : (d < hoje() ? 99999 : -1);
+  while (t < fim || i < dentro.length) {
+    const prox = dentro[i];
+    if (prox && toMin(prox.hora) <= t) { html += cardAg(prox); t = Math.max(t, toMin(prox.hora) + prox.duracao); i++; continue; }
+    if (t >= fim) { if (prox) { html += cardAg(prox); i++; continue; } break; }
+    const limite = Math.min(fim, prox ? toMin(prox.hora) : fim);
+    const slotFim = Math.min(limite, t + passo);
+    if (t + passo <= agoraMin) { t = slotFim; continue; }
+    html += `<button class="livre" onclick="App.novoAg('${d}','${fromMin(t)}')"><span><b>${fromMin(t)}</b> · livre</span><span class="mais">＋ Agendar</span></button>`;
+    t = slotFim;
+  }
+  if (fora.length) html += `<div class="sec">Cancelados</div>` + fora.map(a => cardAg(a)).join('');
+  if (!html) html = `<div class="vazio">Dia encerrado.</div>`;
+  return html;
+}
+
+function rClientes() {
+  setTopo('Cadastro', 'Clientes');
+  const q = UI.busca.toLowerCase();
+  const lista = S.clientes.filter(c => !q || c.nome.toLowerCase().includes(q) || soDig(c.telefone).includes(soDig(q) || '###'))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  V().innerHTML = `
+    <input class="busca" type="search" placeholder="🔍  Buscar por nome ou telefone" value="${esc(UI.busca)}" oninput="App.buscar(this.value)">
+    <button class="btn btn-p" style="margin-bottom:14px" onclick="App.formCli()">＋ Nova cliente</button>
+    <div id="listaCli">${lista.length ? lista.map(c => {
+      const n = S.ags.filter(a => a.clienteId === c.id && a.status === 'concluido').length;
+      return `<button class="item" onclick="App.verCli('${c.id}')"><div class="av">${iniciais(c.nome)}</div>
+      <div class="t"><b>${esc(c.nome)}</b><span>${c.telefone ? fmtTel(c.telefone) : 'Sem telefone'}${n ? ` · ${n} atend.` : ''}</span></div><span class="chev">›</span></button>`;
+    }).join('') : `<div class="vazio"><div class="ic">👩</div>${q ? 'Nenhuma cliente encontrada.' : 'Nenhuma cliente cadastrada ainda.'}</div>`}</div>`;
+}
+
+function rServicos() {
+  setTopo('Cadastro', 'Serviços');
+  const lista = [...S.servicos].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  V().innerHTML = `<button class="btn btn-p" style="margin-bottom:14px" onclick="App.formServ()">＋ Novo serviço</button>
+  ${lista.map(s => `<button class="item" onclick="App.formServ('${s.id}')" style="${s.ativo === false ? 'opacity:.5' : ''}">
+    <div class="av" style="font-size:20px">✂</div>
+    <div class="t"><b>${esc(s.nome)}</b><span>${fmtDur(s.duracao)}${s.descricao ? ' · ' + esc(s.descricao) : ''}${s.ativo === false ? ' · inativo' : ''}</span></div>
+    <b class="gold">${brl(s.preco)}</b></button>`).join('') || '<div class="vazio">Nenhum serviço.</div>'}`;
+}
+
+function rFinanceiro() {
+  setTopo('Controle', 'Financeiro');
+  UI.finData = UI.finData || hoje();
+  const d = pd(UI.finData);
+  const noPeriodo = a => UI.finModo === 'dia' ? a.data === UI.finData : (pd(a.data).getMonth() === d.getMonth() && pd(a.data).getFullYear() === d.getFullYear());
+  const lista = S.ags.filter(a => noPeriodo(a) && ativo(a));
+  const conc = lista.filter(a => a.status === 'concluido');
+  const recebido = lista.filter(a => a.pago).reduce((s, a) => s + Number(a.valor || 0), 0);
+  const pendentes = lista.filter(a => !a.pago && a.status === 'concluido');
+  const pendente = pendentes.reduce((s, a) => s + Number(a.valor || 0), 0);
+  const previsto = lista.filter(a => a.status === 'agendado' && !a.pago).reduce((s, a) => s + Number(a.valor || 0), 0);
+  const ticket = conc.length ? conc.reduce((s, a) => s + Number(a.valor || 0), 0) / conc.length : 0;
+  const porServ = {};
+  conc.forEach(a => (a.servicoIds || []).forEach(id => { const s = servico(id); if (s) { porServ[s.nome] = porServ[s.nome] || { n: 0, v: 0 }; porServ[s.nome].n++; } }));
+  conc.forEach(a => { const ids = a.servicoIds || []; const tot = ids.reduce((s, id) => s + Number((servico(id) || {}).preco || 0), 0) || 1;
+    ids.forEach(id => { const s = servico(id); if (s) porServ[s.nome].v += Number(a.valor || 0) * (Number(s.preco || 0) / tot); }); });
+  const top = Object.entries(porServ).sort((a, b) => b[1].v - a[1].v);
+  const maxV = top.length ? top[0][1].v : 1;
+  const formas = {};
+  lista.filter(a => a.pago).forEach(a => { const f = a.formaPgto || 'Não informado'; formas[f] = (formas[f] || 0) + Number(a.valor || 0); });
+  const tit = UI.finModo === 'dia' ? fmtLonga(UI.finData) : `${cap(MES[d.getMonth()])} ${d.getFullYear()}`;
+  // pendentes de todos os períodos
+  const todosPend = ordenar(S.ags.filter(a => !a.pago && a.status === 'concluido'));
+  V().innerHTML = `
+    <div class="seg"><button class="${UI.finModo === 'dia' ? 'on' : ''}" onclick="App.finModo('dia')">Dia</button><button class="${UI.finModo === 'mes' ? 'on' : ''}" onclick="App.finModo('mes')">Mês</button></div>
+    <div class="nav"><button onclick="App.navFin(-1)">‹</button><div class="tit">${tit}</div><button onclick="App.navFin(1)">›</button></div>
+    <div class="grid2">
+      <div class="kpi verde"><div class="l">Recebido</div><div class="v">${brl(recebido)}</div></div>
+      <div class="kpi lar"><div class="l">A receber</div><div class="v">${brl(pendente)}</div></div>
+      <div class="kpi"><div class="l">Realizados</div><div class="v">${conc.length}</div></div>
+      <div class="kpi ouro"><div class="l">Ticket médio</div><div class="v">${brl(ticket)}</div></div>
+    </div>
+    <div class="kpi" style="margin-top:10px"><div class="row between"><div class="l">Previsto (agendados)</div><b>${brl(previsto)}</b></div></div>
+    ${top.length ? `<div class="sec">Por serviço</div><div class="card">${top.map(([n, o]) => `<div style="margin-bottom:12px"><div class="row between small"><span>${esc(n)} <span class="muted">(${o.n})</span></span><b>${brl(o.v)}</b></div><div class="barra"><i style="width:${Math.max(4, o.v / maxV * 100)}%"></i></div></div>`).join('')}</div>` : ''}
+    ${Object.keys(formas).length ? `<div class="sec">Formas de pagamento</div><div class="card">${Object.entries(formas).map(([f, v]) => `<div class="det-linha"><span>${esc(f)}</span><b>${brl(v)}</b></div>`).join('')}</div>` : ''}
+    <div class="sec">Pagamentos pendentes</div>
+    ${todosPend.length ? todosPend.map(a => `<div class="item"><div class="t" onclick="App.verAg('${a.id}')"><b>${esc(nomeCli(a))}</b><span>${fmtCurta(a.data)} · ${esc(nomesServ(a))}</span></div>
+      <div style="text-align:right"><b class="gold">${brl(a.valor)}</b><br><button class="btn btn-g btn-sm" style="margin-top:4px" onclick="App.receber('${a.id}')">Receber</button></div></div>`).join('')
+      : `<div class="vazio" style="padding:14px">Nenhum pagamento pendente. 🎉</div>`}
+    <div class="sec">Atendimentos do período</div>
+    ${lista.length ? ordenar(lista).map(a => cardAg(a, UI.finModo === 'mes')).join('') : '<div class="vazio">Nenhum atendimento.</div>'}`;
+}
+
+/* =========================================================
+   FOLHAS (formulários e detalhes)
+   ========================================================= */
+function abrirSheet(html) { const s = document.getElementById('sheet'); s.innerHTML = '<div class="puxa"></div>' + html; document.getElementById('sheetbg').classList.add('on'); s.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function fecharSheet() { document.getElementById('sheetbg').classList.remove('on'); document.body.style.overflow = ''; }
+const topoSheet = t => `<div class="sh-top"><h2>${t}</h2><button class="fechar" onclick="App.fechar()">×</button></div>`;
+
+/* ---------- formulário de agendamento ---------- */
+let F = null; // estado do formulário
+function formAg(opts = {}) {
+  const ed = opts.id ? S.ags.find(a => a.id === opts.id) : null;
+  F = ed ? { ...ed, servicoIds: [...(ed.servicoIds || [])], valorManual: true, editando: true } : {
+    id: uid(), clienteId: null, servicoIds: [], data: opts.data || (UI.tab === 'agenda' && UI.agData) || hoje(),
+    hora: opts.hora || '', duracao: 60, valor: 0, pago: false, formaPgto: '', status: 'agendado', obs: '', valorManual: false, buscaCli: ''
+  };
+  if (opts.remarcar) F.remarcando = true;
+  desenharFormAg();
+}
+function recalcular() {
+  const ss = F.servicoIds.map(servico).filter(Boolean);
+  if (ss.length) F.duracao = ss.reduce((s, x) => s + Number(x.duracao || 0), 0);
+  if (!F.valorManual) F.valor = ss.reduce((s, x) => s + Number(x.preco || 0), 0);
+}
+function desenharFormAg() {
+  const c = F.clienteId ? cliente(F.clienteId) : null;
+  const servs = S.servicos.filter(s => s.ativo !== false || F.servicoIds.includes(s.id)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const livres = horariosLivres(F.data, F.duracao, F.id);
+  if (F.hora && !livres.includes(F.hora)) livres.push(F.hora), livres.sort();
+  const conf = F.hora ? conflitos(F.data, F.hora, F.duracao, F.id) : [];
+  const foraHor = F.hora && (toMin(F.hora) < toMin(S.cfg.inicio) || toMin(F.hora) + F.duracao > toMin(S.cfg.fim));
+  abrirSheet(`${topoSheet(F.remarcando ? 'Remarcar' : F.editando ? 'Editar agendamento' : 'Novo agendamento')}
+    ${F.remarcando ? '' : `<label class="l">CLIENTE</label>
+    ${c ? `<div class="sel-cli"><span><b>${esc(c.nome)}</b> <span class="muted small">${fmtTel(c.telefone)}</span></span><button class="btn-sm" style="color:var(--rosa-forte);font-weight:600" onclick="App.fTrocarCli()">Trocar</button></div>`
+      : `<input class="in" id="fBuscaCli" placeholder="Digite o nome da cliente" autocomplete="off" value="${esc(F.buscaCli || '')}" oninput="App.fBuscaCli(this.value)">
+         <div id="fSug"></div>`}
+    <label class="l">SERVIÇOS <span style="font-weight:400">(toque para escolher um ou mais)</span></label>
+    <div class="chips">${servs.map(s => `<button class="chip ${F.servicoIds.includes(s.id) ? 'on' : ''}" onclick="App.fServ('${s.id}')">${esc(s.nome)}<small>${fmtDur(s.duracao)}</small></button>`).join('')}</div>`}
+    <label class="l">DATA</label>
+    <input class="in" type="date" value="${F.data}" onchange="App.fData(this.value)">
+    <label class="l">HORÁRIO <span style="font-weight:400">— livres para ${fmtDur(F.duracao)}</span></label>
+    ${livres.length ? `<div class="horas">${livres.map(h => `<button class="chip ${F.hora === h ? 'on' : ''}" onclick="App.fHora('${h}')">${h}</button>`).join('')}</div>`
+      : `<div class="aviso">Sem horários livres nesse dia para essa duração. Escolha outro dia ou informe um horário abaixo.</div>`}
+    <div class="row" style="margin-top:10px"><span class="muted small" style="flex:none">Outro horário:</span><input class="in" type="time" step="300" value="${F.hora}" onchange="App.fHora(this.value)" style="height:44px"></div>
+    ${conf.length ? `<div class="aviso">⚠️ Conflita com ${conf.map(a => `${esc(nomeCli(a))} (${a.hora})`).join(', ')}.</div>` : ''}
+    ${foraHor && !conf.length ? `<div class="aviso">Fora do horário de trabalho (${S.cfg.inicio}–${S.cfg.fim}).</div>` : ''}
+    ${F.remarcando ? '' : `
+    <div class="grid2">
+      <div><label class="l">DURAÇÃO (min)</label><input class="in" type="number" inputmode="numeric" value="${F.duracao}" onchange="App.fDur(this.value)"></div>
+      <div><label class="l">VALOR (R$)</label><input class="in" type="number" inputmode="decimal" step="0.01" value="${F.valor}" onchange="App.fValor(this.value)"></div>
+    </div>
+    <label class="l">PAGAMENTO</label>
+    <div class="chips">${['A receber', 'Pix', 'Dinheiro', 'Cartão débito', 'Cartão crédito'].map(f => {
+      const on = f === 'A receber' ? !F.pago : (F.pago && F.formaPgto === f);
+      return `<button class="chip ${on ? 'on' : ''}" onclick="App.fPgto('${f}')">${f}</button>`;
+    }).join('')}</div>
+    <label class="l">OBSERVAÇÕES</label>
+    <textarea class="in" placeholder="Opcional" onchange="F.obs=this.value">${esc(F.obs)}</textarea>`}
+    <div class="resumo"><span>${F.hora ? `${fmtCurta(F.data)} · ${F.hora}–${fromMin(toMin(F.hora) + F.duracao)}` : 'Escolha um horário'}</span><b>${brl(F.valor)}</b></div>
+    <div class="acoes"><button class="btn btn-p" onclick="App.fSalvar()">${F.remarcando ? 'Confirmar novo horário' : 'Salvar agendamento'}</button></div>
+  `);
+  if (!c && !F.remarcando) App.fBuscaCli(F.buscaCli || '', true);
+}
+
+/* ---------- detalhe do agendamento ---------- */
+function verAg(id) {
+  const a = S.ags.find(x => x.id === id); if (!a) return;
+  const c = cliente(a.clienteId) || {};
+  const passado = inicioAg(a) < new Date();
+  const st = { agendado: 'Agendado', concluido: 'Concluído', cancelado: 'Cancelado', faltou: 'Faltou' }[a.status];
+  abrirSheet(`${topoSheet(esc(nomeCli(a)))}
+    <div class="card">
+      <div style="font-family:var(--serif);font-size:26px;color:var(--rosa-forte)">${a.hora} – ${fromMin(toMin(a.hora) + a.duracao)}</div>
+      <div class="muted">${fmtLonga(a.data)}</div>
+      <div class="det-linha" style="margin-top:8px"><span>Serviço</span><b style="text-align:right">${esc(nomesServ(a))}</b></div>
+      <div class="det-linha"><span>Valor</span><b>${brl(a.valor)}</b></div>
+      <div class="det-linha"><span>Pagamento</span><b style="color:${a.pago ? 'var(--verde)' : 'var(--laranja)'}">${a.pago ? 'Pago' + (a.formaPgto ? ' · ' + esc(a.formaPgto) : '') : 'A receber'}</b></div>
+      <div class="det-linha"><span>Situação</span><b>${st}</b></div>
+      <div class="det-linha"><span>Lembrete no Calendário</span><b>${a.calendario ? '✓ Enviado' : '—'}</b></div>
+      ${c.telefone ? `<div class="det-linha"><span>Telefone</span><b>${fmtTel(c.telefone)}</b></div>` : ''}
+      ${a.obs ? `<div style="padding-top:10px" class="small"><span class="muted">Obs.:</span> ${esc(a.obs)}</div>` : ''}
+      ${c.obs ? `<div style="padding-top:8px" class="small"><span class="muted">Sobre a cliente:</span> ${esc(c.obs)}</div>` : ''}
+    </div>
+    <div class="acoes">
+      ${a.status === 'agendado' ? `
+        ${passado ? `<button class="btn btn-p" onclick="App.concluir('${a.id}')">✓ Marcar como realizado</button>` : ''}
+        ${!a.pago ? `<button class="btn btn-g" onclick="App.receber('${a.id}')">Registrar pagamento</button>` : ''}
+        <button class="btn btn-o" onclick="App.cal('${a.id}')">🔔 ${a.calendario ? 'Reenviar lembrete ao Calendário' : 'Ativar lembrete no Calendário'}</button>
+        ${c.telefone ? `<button class="btn btn-s" onclick="App.whats('${a.id}')">Enviar confirmação no WhatsApp</button>` : ''}
+        <div class="grid2"><button class="btn btn-s" onclick="App.remarcar('${a.id}')">Remarcar</button><button class="btn btn-s" onclick="App.editarAg('${a.id}')">Editar</button></div>
+        ${!passado ? '' : `<button class="btn btn-s" onclick="App.status('${a.id}','faltou')">Cliente faltou</button>`}
+        <button class="btn btn-d" onclick="App.cancelar('${a.id}')">Cancelar agendamento</button>`
+      : `
+        ${!a.pago && a.status === 'concluido' ? `<button class="btn btn-g" onclick="App.receber('${a.id}')">Registrar pagamento</button>` : ''}
+        ${a.pago ? `<button class="btn btn-s" onclick="App.desfazerPgto('${a.id}')">Desfazer pagamento</button>` : ''}
+        <button class="btn btn-s" onclick="App.status('${a.id}','agendado')">Voltar para “agendado”</button>
+        <button class="btn btn-s" onclick="App.editarAg('${a.id}')">Editar</button>
+        <button class="btn btn-d" onclick="App.excluirAg('${a.id}')">Excluir definitivamente</button>`}
+      ${a.clienteId ? `<button class="btn btn-s" onclick="App.verCli('${a.clienteId}')">Ver ficha da cliente</button>` : ''}
+    </div>`);
+}
+
+/* ---------- clientes ---------- */
+function formCli(id, voltarAg) {
+  const c = id ? cliente(id) : { nome: '', telefone: '', aniversario: '', obs: '' };
+  abrirSheet(`${topoSheet(id ? 'Editar cliente' : 'Nova cliente')}
+    <label class="l">NOME COMPLETO</label><input class="in" id="cNome" value="${esc(c.nome)}" autocomplete="off">
+    <label class="l">TELEFONE / WHATSAPP</label><input class="in" id="cTel" type="tel" inputmode="tel" placeholder="(11) 98765-4321" value="${esc(fmtTel(c.telefone))}">
+    <label class="l">ANIVERSÁRIO (dia/mês)</label><input class="in" id="cAniv" inputmode="numeric" placeholder="dd/mm" maxlength="5" value="${esc(c.aniversario)}" oninput="App.mascAniv(this)">
+    <label class="l">OBSERVAÇÕES</label><textarea class="in" id="cObs" placeholder="Ex.: alergia a amônia, cor 7.1, prefere água morna...">${esc(c.obs)}</textarea>
+    <div class="acoes"><button class="btn btn-p" onclick="App.salvarCli('${id || ''}', ${voltarAg ? 'true' : 'false'})">Salvar</button>
+    ${id ? `<button class="btn btn-d" onclick="App.excluirCli('${id}')">Excluir cliente</button>` : ''}</div>`);
+  if (!id) setTimeout(() => document.getElementById('cNome')?.focus(), 250);
+}
+function verCli(id) {
+  const c = cliente(id); if (!c) return;
+  const hist = ordenar(S.ags.filter(a => a.clienteId === id)).reverse();
+  const conc = hist.filter(a => a.status === 'concluido');
+  const gasto = conc.reduce((s, a) => s + Number(a.valor || 0), 0);
+  const fut = hist.filter(a => a.status === 'agendado' && inicioAg(a) >= new Date());
+  abrirSheet(`${topoSheet(esc(c.nome))}
+    <div class="card">
+      ${c.telefone ? `<div class="det-linha"><span>Telefone</span><b>${fmtTel(c.telefone)}</b></div>` : ''}
+      ${c.aniversario ? `<div class="det-linha"><span>Aniversário</span><b>🎂 ${esc(c.aniversario)}</b></div>` : ''}
+      <div class="det-linha"><span>Atendimentos</span><b>${conc.length}</b></div>
+      <div class="det-linha"><span>Total gasto</span><b class="gold">${brl(gasto)}</b></div>
+      ${conc[0] ? `<div class="det-linha"><span>Última visita</span><b>${fmtCurta(conc[0].data)}</b></div>` : ''}
+      ${c.obs ? `<div style="padding-top:10px" class="small"><span class="muted">Obs.:</span> ${esc(c.obs)}</div>` : ''}
+    </div>
+    <div class="acoes">
+      <button class="btn btn-p" onclick="App.novoAgCli('${id}')">＋ Agendar para ${esc(c.nome.split(' ')[0])}</button>
+      ${c.telefone ? `<div class="grid2"><a class="btn btn-g" href="https://wa.me/55${soDig(c.telefone).replace(/^55(?=\d{10,11}$)/, '')}" target="_blank" style="text-decoration:none">WhatsApp</a><a class="btn btn-s" href="tel:${soDig(c.telefone)}" style="text-decoration:none">Ligar</a></div>` : ''}
+      <button class="btn btn-s" onclick="App.formCli('${id}')">Editar dados</button>
+    </div>
+    ${fut.length ? `<div class="sec">Próximos</div>${fut.reverse().map(a => cardAg(a, true)).join('')}` : ''}
+    <div class="sec">Histórico</div>
+    ${hist.filter(a => !fut.includes(a)).map(a => cardAg(a, true)).join('') || '<div class="vazio">Sem atendimentos ainda.</div>'}`);
+}
+
+/* ---------- serviços ---------- */
+function formServ(id) {
+  const s = id ? servico(id) : { nome: '', preco: '', duracao: 60, descricao: '', ativo: true };
+  abrirSheet(`${topoSheet(id ? 'Editar serviço' : 'Novo serviço')}
+    <label class="l">NOME</label><input class="in" id="sNome" value="${esc(s.nome)}">
+    <div class="grid2">
+      <div><label class="l">PREÇO (R$)</label><input class="in" id="sPreco" type="number" inputmode="decimal" step="0.01" value="${esc(s.preco)}"></div>
+      <div><label class="l">DURAÇÃO (min)</label><input class="in" id="sDur" type="number" inputmode="numeric" step="5" value="${esc(s.duracao)}"></div>
+    </div>
+    <label class="l">DESCRIÇÃO</label><textarea class="in" id="sDesc">${esc(s.descricao)}</textarea>
+    <div class="cfg" style="margin-top:14px"><span>Serviço ativo</span><label class="switch"><input type="checkbox" id="sAtivo" ${s.ativo !== false ? 'checked' : ''}><i></i></label></div>
+    <div class="acoes"><button class="btn btn-p" onclick="App.salvarServ('${id || ''}')">Salvar</button>
+    ${id ? `<button class="btn btn-d" onclick="App.excluirServ('${id}')">Excluir serviço</button>` : ''}</div>`);
+}
+
+/* ---------- configurações ---------- */
+function abrirConfig() {
+  const c = S.cfg;
+  const notifOk = 'Notification' in window ? Notification.permission : 'indisponível';
+  abrirSheet(`${topoSheet('Configurações')}
+    <label class="l">NOME DO SALÃO</label><input class="in" value="${esc(c.nomeSalao)}" onchange="App.cfg('nomeSalao',this.value)">
+    <label class="l">SEU NOME</label><input class="in" value="${esc(c.nomeProf)}" placeholder="Para a saudação da tela inicial" onchange="App.cfg('nomeProf',this.value)">
+    <div class="sec">Horário de trabalho</div>
+    <div class="grid2">
+      <div><label class="l">INÍCIO</label><input class="in" type="time" value="${c.inicio}" onchange="App.cfg('inicio',this.value)"></div>
+      <div><label class="l">FIM</label><input class="in" type="time" value="${c.fim}" onchange="App.cfg('fim',this.value)"></div>
+      </div><div><label class="l">INTERVALO ENTRE HORÁRIOS</label><select class="in" onchange="App.cfg('passo',Number(this.value))">${[15, 20, 30, 45, 60].map(v => `<option ${Number(c.passo) === v ? 'selected' : ''} value="${v}">${v} min</option>`).join('')}</select></div>
+    <label class="l">DIAS DE FOLGA</label>
+    <div class="chips">${DOW.map((d, i) => `<button class="chip ${(c.diasFolga || []).includes(i) ? 'on' : ''}" onclick="App.folga(${i})">${d}</button>`).join('')}</div>
+
+    <div class="sec">Lembretes</div>
+    <div class="cfg"><span>Avisar antes do atendimento</span><label class="switch"><input type="checkbox" ${c.lembreteAntes ? 'checked' : ''} onchange="App.cfg('lembreteAntes',this.checked)"><i></i></label></div>
+    <div class="cfg"><span>Quanto tempo antes</span><select class="in" style="width:130px;height:44px" onchange="App.cfg('minutosAntes',Number(this.value))">${[15, 30, 45, 60, 90, 120, 180, 1440].map(v => `<option value="${v}" ${Number(c.minutosAntes) === v ? 'selected' : ''}>${v === 1440 ? '1 dia' : v >= 60 ? fmtDur(v) : v + ' min'}</option>`).join('')}</select></div>
+    <div class="cfg"><span>Avisar no horário agendado</span><label class="switch"><input type="checkbox" ${c.lembreteNaHora ? 'checked' : ''} onchange="App.cfg('lembreteNaHora',this.checked)"><i></i></label></div>
+    <div class="cfg"><span>Enviar ao Calendário ao salvar</span><label class="switch"><input type="checkbox" ${c.calAutomatico ? 'checked' : ''} onchange="App.cfg('calAutomatico',this.checked)"><i></i></label></div>
+    <div class="cfg"><span>Avisos com o app aberto</span><label class="switch"><input type="checkbox" ${c.avisosApp ? 'checked' : ''} onchange="App.cfg('avisosApp',this.checked)"><i></i></label></div>
+    <div class="muted small" style="margin:6px 2px 10px">Os avisos que tocam com o app fechado ficam no <b>Calendário do iPhone</b>. Mudanças aqui valem para os próximos envios. Para reaplicar nos já agendados, use o botão abaixo.</div>
+    <button class="btn btn-o" onclick="App.calFuturos()">🔔 Enviar todos os futuros ao Calendário</button>
+    ${notifOk === 'default' ? `<button class="btn btn-s" style="margin-top:10px" onclick="App.pedirNotif()">Permitir notificações do app</button>` : ''}
+
+    <div class="sec">Backup</div>
+    <div class="muted small" style="margin:0 2px 10px">Os dados ficam só neste iPhone. Salve um backup toda semana no app Arquivos, no iCloud Drive, no e-mail ou no WhatsApp.
+      ${c.ultimoBackup ? `<br>Último backup: <b>${new Date(c.ultimoBackup).toLocaleString('pt-BR')}</b>` : '<br><b>Nenhum backup feito ainda.</b>'}</div>
+    <div class="grid2"><button class="btn btn-p" onclick="App.backup()">Fazer backup</button>
+    <label class="btn btn-s" style="cursor:pointer">Restaurar<input type="file" accept=".json,application/json" style="display:none" onchange="App.restaurar(this)"></label></div>
+
+    <div class="sec">Sobre</div>
+    <div class="card small">
+      <div class="det-linha"><span>Clientes</span><b>${S.clientes.length}</b></div>
+      <div class="det-linha"><span>Agendamentos</span><b>${S.ags.length}</b></div>
+      <div class="det-linha"><span>Modo</span><b>${ehStandalone() ? 'App instalado ✓' : 'Navegador'}</b></div>
+      <div class="det-linha" style="border:0"><span>Funciona sem internet</span><b>${'serviceWorker' in navigator ? 'Sim ✓' : 'Não'}</b></div>
+    </div>
+    <button class="btn btn-d" style="margin-top:16px" onclick="App.apagarTudo()">Apagar todos os dados</button>`);
+}
+
+/* =========================================================
+   AÇÕES
+   ========================================================= */
+const App = {
+  ir(tab) { UI.tab = tab; UI.busca = ''; fecharSheet(); window.scrollTo(0, 0); render(); },
+  irAgenda(d, modo) { UI.tab = 'agenda'; UI.agData = d; if (modo) UI.agModo = modo; fecharSheet(); window.scrollTo(0, 0); render(); },
+  modo(m) { UI.agModo = m; render(); },
+  navAg(n) {
+    const d = pd(UI.agData);
+    if (UI.agModo === 'dia') UI.agData = addDias(UI.agData, n);
+    else if (UI.agModo === 'semana') UI.agData = addDias(UI.agData, 7 * n);
+    else { d.setDate(1); d.setMonth(d.getMonth() + n); UI.agData = ds(d); }
+    render();
+  },
+  selMes(d) { UI.agData = d; render(); },
+  finModo(m) { UI.finModo = m; render(); },
+  navFin(n) { const d = pd(UI.finData); if (UI.finModo === 'dia') UI.finData = addDias(UI.finData, n); else { d.setDate(1); d.setMonth(d.getMonth() + n); UI.finData = ds(d); } render(); },
+  buscar(v) { UI.busca = v; const pos = v.length; rClientes(); const i = document.querySelector('.busca'); i.focus(); i.setSelectionRange(pos, pos); },
+  fechar: fecharSheet,
+  abrirConfig,
+  novoAg(data, hora) { formAg({ data, hora }); },
+  novoAgCli(cid) { formAg({}); F.clienteId = cid; desenharFormAg(); },
+  editarAg(id) { formAg({ id }); },
+  remarcar(id) { formAg({ id, remarcar: true }); },
+  verAg, verCli, formCli, formServ,
+
+  // formulário de agendamento
+  fBuscaCli(v, silencioso) {
+    F.buscaCli = v;
+    const box = document.getElementById('fSug'); if (!box) return;
+    const q = v.trim().toLowerCase();
+    const lista = (q ? S.clientes.filter(c => c.nome.toLowerCase().includes(q) || (soDig(q) && soDig(c.telefone).includes(soDig(q))))
+      : [...S.clientes].sort((a, b) => (b.ultimoAg || 0) - (a.ultimoAg || 0))).slice(0, 5);
+    box.innerHTML = (lista.length || q) ? `<div class="sugest">${lista.map(c => `<button onclick="App.fCli('${c.id}')"><b>${esc(c.nome)}</b> <span class="muted small">${fmtTel(c.telefone)}</span></button>`).join('')}
+      ${q ? `<button style="color:var(--rosa-forte);font-weight:600" onclick="App.fNovaCli()">＋ Cadastrar “${esc(v.trim())}”</button>` : ''}</div>` : '';
+  },
+  fCli(id) { F.clienteId = id; F.buscaCli = ''; desenharFormAg(); },
+  fTrocarCli() { F.clienteId = null; desenharFormAg(); setTimeout(() => document.getElementById('fBuscaCli')?.focus(), 100); },
+  async fNovaCli() {
+    const nome = (F.buscaCli || '').trim(); if (!nome) return;
+    const tel = prompt(`Telefone/WhatsApp de ${nome} (opcional):`, '') || '';
+    const c = { id: uid(), nome: nome.replace(/\b\p{L}/gu, m => m.toUpperCase()), telefone: soDig(tel), aniversario: '', obs: '', criadoEm: Date.now() };
+    await salvar('clientes', c); F.clienteId = c.id; F.buscaCli = ''; desenharFormAg();
+  },
+  fServ(id) { const i = F.servicoIds.indexOf(id); i >= 0 ? F.servicoIds.splice(i, 1) : F.servicoIds.push(id); recalcular(); desenharFormAg(); },
+  fData(v) { if (v) { F.data = v; if (F.hora && conflitos(F.data, F.hora, F.duracao, F.id).length) F.hora = ''; desenharFormAg(); } },
+  fHora(v) { if (v) { F.hora = v.slice(0, 5); desenharFormAg(); } },
+  fDur(v) { F.duracao = Math.max(5, Number(v) || 60); desenharFormAg(); },
+  fValor(v) { F.valor = Number(v) || 0; F.valorManual = true; desenharFormAg(); },
+  fPgto(f) { if (f === 'A receber') { F.pago = false; F.formaPgto = ''; } else { F.pago = true; F.formaPgto = f; } desenharFormAg(); },
+  async fSalvar() {
+    if (!F.clienteId) return toast('Escolha ou cadastre a cliente.');
+    if (!F.servicoIds.length && !F.remarcando && !F.editando) return toast('Escolha pelo menos um serviço.');
+    if (!F.hora) return toast('Escolha o horário.');
+    const conf = conflitos(F.data, F.hora, F.duracao, F.id);
+    if (conf.length && !confirm(`Esse horário conflita com ${conf.map(a => nomeCli(a) + ' ' + a.hora).join(', ')}. Salvar mesmo assim?`)) return;
+    const ant = S.ags.find(a => a.id === F.id);
+    const mudouHorario = ant && (ant.data !== F.data || ant.hora !== F.hora || ant.duracao !== F.duracao);
+    const a = {
+      id: F.id, clienteId: F.clienteId, servicoIds: F.servicoIds, data: F.data, hora: F.hora, duracao: Number(F.duracao),
+      valor: Number(F.valor) || 0, pago: !!F.pago, formaPgto: F.formaPgto || '', status: F.status || 'agendado', obs: F.obs || '',
+      criadoEm: F.criadoEm || Date.now(), seq: (F.seq || 0) + (ant ? 1 : 0), calendario: ant ? (mudouHorario ? false : !!ant.calendario) : false,
+      pagoEm: F.pago ? (F.pagoEm || Date.now()) : null
+    };
+    await salvar('agendamentos', a);
+    const c = cliente(a.clienteId); if (c) { c.ultimoAg = Date.now(); await salvar('clientes', c); }
+    fecharSheet(); render();
+    const futuro = inicioAg(a) > new Date();
+    if (futuro && a.status === 'agendado' && (!ant || mudouHorario)) {
+      if (S.cfg.calAutomatico) {
+        await enviarCalendario([a], 'agendamento-' + a.data);
+        if (mudouHorario && ant && ant.calendario) setTimeout(() => toast('Horário alterado: apague o evento antigo no app Calendário, se ele continuar lá.', '', 6000), 5200);
+      } else toast(ant ? 'Remarcado ✓' : 'Agendamento salvo ✓');
+    } else toast('Salvo ✓');
+  },
+
+  async concluir(id) { const a = S.ags.find(x => x.id === id); a.status = 'concluido'; await salvar('agendamentos', a); if (!a.pago) return App.receber(id); fecharSheet(); render(); toast('Atendimento concluído ✓'); },
+  async status(id, st) { const a = S.ags.find(x => x.id === id); a.status = st; await salvar('agendamentos', a); fecharSheet(); render(); toast('Atualizado ✓'); },
+  async cancelar(id) {
+    const a = S.ags.find(x => x.id === id);
+    if (!confirm(`Cancelar o horário de ${nomeCli(a)} (${fmtCurta(a.data)} ${a.hora})?`)) return;
+    a.status = 'cancelado'; await salvar('agendamentos', a); fecharSheet(); render();
+    toast(a.calendario ? 'Cancelado. Apague também o evento no app Calendário para não receber o aviso.' : 'Agendamento cancelado.', '', 6000);
+  },
+  async excluirAg(id) { if (!confirm('Excluir definitivamente este registro?')) return; await remover('agendamentos', id); fecharSheet(); render(); toast('Excluído.'); },
+  receber(id) {
+    const a = S.ags.find(x => x.id === id);
+    abrirSheet(`${topoSheet('Registrar pagamento')}
+      <div class="card"><b>${esc(nomeCli(a))}</b><div class="muted small">${fmtCurta(a.data)} ${a.hora} · ${esc(nomesServ(a))}</div></div>
+      <label class="l">VALOR RECEBIDO (R$)</label><input class="in" id="rVal" type="number" inputmode="decimal" step="0.01" value="${a.valor}">
+      <label class="l">FORMA DE PAGAMENTO</label>
+      <div class="grid2">${['Pix', 'Dinheiro', 'Cartão débito', 'Cartão crédito'].map(f => `<button class="btn btn-s" onclick="App.confRec('${id}','${f}')">${f}</button>`).join('')}</div>
+      <button class="btn btn-s" style="margin-top:14px" onclick="App.fechar();render()">Deixar para depois</button>`);
+  },
+  async confRec(id, forma) {
+    const a = S.ags.find(x => x.id === id);
+    a.valor = Number(document.getElementById('rVal').value) || a.valor; a.pago = true; a.formaPgto = forma; a.pagoEm = Date.now();
+    if (a.status === 'agendado' && inicioAg(a) < new Date()) a.status = 'concluido';
+    await salvar('agendamentos', a); fecharSheet(); render(); toast(`Pagamento de ${brl(a.valor)} registrado ✓`);
+  },
+  async desfazerPgto(id) { const a = S.ags.find(x => x.id === id); a.pago = false; a.formaPgto = ''; a.pagoEm = null; await salvar('agendamentos', a); verAg(id); render(); },
+  cal(id) { const a = S.ags.find(x => x.id === id); fecharSheet(); enviarCalendario([a], 'agendamento-' + a.data); },
+  calPendentes() { enviarCalendario(ordenar(S.ags.filter(a => a.status === 'agendado' && !a.calendario && inicioAg(a) > new Date())), 'agendamentos'); },
+  calFuturos() {
+    const l = S.ags.filter(a => a.status === 'agendado' && inicioAg(a) > new Date());
+    if (!l.length) return toast('Nenhum atendimento futuro.');
+    if (!confirm(`Enviar ${l.length} atendimento(s) ao Calendário? Se já existirem lá, apague os antigos para não duplicar os avisos.`)) return;
+    fecharSheet(); enviarCalendario(ordenar(l), 'agenda-completa');
+  },
+  whats(id) {
+    const a = S.ags.find(x => x.id === id), c = cliente(a.clienteId);
+    if (!c || !c.telefone) return toast('Cliente sem telefone.');
+    let tel = soDig(c.telefone); if (tel.length <= 11) tel = '55' + tel;
+    const quando = a.data === hoje() ? 'hoje' : a.data === addDias(hoje(), 1) ? 'amanhã' : `${fmtLonga(a.data)}`;
+    const msg = `Olá, ${c.nome.split(' ')[0]}! 💖 Passando para confirmar seu horário ${quando} às ${a.hora} para ${nomesServ(a)}${S.cfg.nomeSalao ? ' no ' + S.cfg.nomeSalao : ''}. Posso confirmar?`;
+    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`, '_blank');
+  },
+
+  // clientes
+  mascAniv(el) { let d = soDig(el.value).slice(0, 4); if (d.length > 2) d = d.slice(0, 2) + '/' + d.slice(2); el.value = d; },
+  async salvarCli(id, voltarAg) {
+    const nome = document.getElementById('cNome').value.trim();
+    if (!nome) return toast('Informe o nome.');
+    const aniv = document.getElementById('cAniv').value.trim();
+    if (aniv && !/^(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])$/.test(aniv)) return toast('Aniversário no formato dd/mm.');
+    const base = id ? cliente(id) : { id: uid(), criadoEm: Date.now() };
+    const c = { ...base, nome, telefone: soDig(document.getElementById('cTel').value), aniversario: aniv, obs: document.getElementById('cObs').value.trim() };
+    await salvar('clientes', c); render(); verCli(c.id); toast('Cliente salva ✓');
+  },
+  async excluirCli(id) {
+    const n = S.ags.filter(a => a.clienteId === id).length;
+    if (!confirm(n ? `Esta cliente tem ${n} atendimento(s). O histórico será mantido com o nome dela. Excluir mesmo assim?` : 'Excluir esta cliente?')) return;
+    const nome = cliente(id).nome;
+    for (const a of S.ags.filter(a => a.clienteId === id)) { a.clienteNome = nome; a.servicoNomes = nomesServ(a); a.clienteId = null; await DB.put('agendamentos', a); }
+    await remover('clientes', id); fecharSheet(); render(); toast('Cliente excluída.');
+  },
+
+  // serviços
+  async salvarServ(id) {
+    const nome = document.getElementById('sNome').value.trim();
+    if (!nome) return toast('Informe o nome do serviço.');
+    const s = { ...(id ? servico(id) : { id: uid() }), nome, preco: Number(document.getElementById('sPreco').value) || 0,
+      duracao: Math.max(5, Number(document.getElementById('sDur').value) || 30), descricao: document.getElementById('sDesc').value.trim(), ativo: document.getElementById('sAtivo').checked };
+    await salvar('servicos', s); fecharSheet(); render(); toast('Serviço salvo ✓');
+  },
+  async excluirServ(id) {
+    if (S.ags.some(a => (a.servicoIds || []).includes(id))) { if (!confirm('Este serviço já foi usado em atendimentos. Ele será apenas desativado. Continuar?')) return; const s = servico(id); s.ativo = false; await salvar('servicos', s); }
+    else { if (!confirm('Excluir este serviço?')) return; await remover('servicos', id); }
+    fecharSheet(); render();
+  },
+
+  // configurações
+  async cfg(k, v) { S.cfg[k] = v; await salvar('config', S.cfg); render(); },
+  async folga(i) { const f = new Set(S.cfg.diasFolga || []); f.has(i) ? f.delete(i) : f.add(i); S.cfg.diasFolga = [...f]; await salvar('config', S.cfg); abrirConfig(); render(); },
+  async pedirNotif() { try { await Notification.requestPermission(); } catch (e) {} abrirConfig(); },
+  async backup() {
+    const dados = { app: 'agenda-salao', versao: 1, exportadoEm: new Date().toISOString(), clientes: S.clientes, servicos: S.servicos, agendamentos: S.ags, config: S.cfg };
+    const nome = `backup-agenda-${hoje()}.json`;
+    const arq = new File([JSON.stringify(dados, null, 1)], nome, { type: 'application/json' });
+    let ok = false;
+    try { if (navigator.canShare && navigator.canShare({ files: [arq] })) { await navigator.share({ files: [arq], title: 'Backup da Agenda' }); ok = true; } }
+    catch (e) { if (e.name === 'AbortError') return; }
+    if (!ok) { const u = URL.createObjectURL(arq); const a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    S.cfg.ultimoBackup = Date.now(); await salvar('config', S.cfg); abrirConfig(); render(); toast('Backup gerado ✓ Guarde o arquivo em local seguro.');
+  },
+  restaurar(inp) {
+    const f = inp.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (d.app !== 'agenda-salao') throw new Error('Arquivo não é um backup desta agenda.');
+        if (!confirm(`Restaurar backup de ${new Date(d.exportadoEm).toLocaleString('pt-BR')}?\n${d.clientes.length} clientes, ${d.agendamentos.length} agendamentos.\n\nOs dados atuais serão SUBSTITUÍDOS.`)) return;
+        for (const s of DB.stores) await DB.clear(s);
+        for (const c of d.clientes) await DB.put('clientes', c);
+        for (const s of d.servicos) await DB.put('servicos', s);
+        for (const a of d.agendamentos) await DB.put('agendamentos', a);
+        await DB.put('config', { ...CFG_PADRAO, ...d.config, id: 'cfg' });
+        await carregar(); fecharSheet(); render(); toast('Backup restaurado ✓');
+      } catch (e) { toast('Não foi possível restaurar: ' + esc(e.message)); }
+    };
+    r.readAsText(f);
+  },
+  async apagarTudo() {
+    if (!confirm('Apagar TODOS os dados deste aparelho? Faça um backup antes.')) return;
+    if (prompt('Para confirmar, digite APAGAR') !== 'APAGAR') return;
+    for (const s of DB.stores) await DB.clear(s);
+    S.clientes = []; S.servicos = []; S.ags = []; S.cfg = { ...CFG_PADRAO };
+    await carregar(); fecharSheet(); App.ir('inicio'); toast('Dados apagados.');
+  }
+};
+window.App = App;
+
+/* =========================================================
+   INICIALIZAÇÃO
+   ========================================================= */
+(async function init() {
+  try { await carregar(); }
+  catch (e) { V().innerHTML = `<div class="banner"><b>Erro ao abrir o banco de dados</b>${esc(e.message)}<br>Verifique se o Safari não está em modo privado.</div>`; return; }
+  render();
+  verificarLembretes();
+  setInterval(() => { verificarLembretes(); }, 20000);
+  let ultimoDia = hoje();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (hoje() !== ultimoDia) { ultimoDia = hoje(); } verificarLembretes(); if (!document.getElementById('sheetbg').classList.contains('on')) render(); } });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
